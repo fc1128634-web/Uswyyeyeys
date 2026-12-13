@@ -1,0 +1,975 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>تحدي فيصل التفاعلي 🔥</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-gradient: linear-gradient(135deg, #0f0c29, #302b63, #24243e);
+            --card-bg: rgba(255, 255, 255, 0.06);
+            --card-border: rgba(255, 255, 255, 0.12);
+            --primary: #8a2be2;
+            --primary-glow: rgba(138, 43, 226, 0.5);
+            --accent: #00f2fe;
+            --success: #00e676;
+            --danger: #ff1744;
+            --text-main: #ffffff;
+            --text-muted: #b3b3cc;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Cairo', sans-serif;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        body {
+            background: var(--bg-gradient);
+            background-size: 400% 400%;
+            animation: gradientBG 15s ease infinite;
+            color: var(--text-main);
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            padding: 16px;
+            overflow-x: hidden;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .container {
+            width: 100%;
+            max-width: 460px;
+            background: var(--card-bg);
+            backdrop-filter: blur(16px);
+            -webkit-backdrop-filter: blur(16px);
+            border: 1px solid var(--card-border);
+            border-radius: 28px;
+            padding: 28px 22px;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+        }
+
+        .screen {
+            display: none;
+            animation: fadeIn 0.4s ease forwards;
+        }
+
+        .screen.active {
+            display: block;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; transform: translateY(15px) scale(0.98); }
+            to { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        h1 {
+            font-size: 1.8rem;
+            font-weight: 900;
+            text-align: center;
+            margin-bottom: 8px;
+            background: linear-gradient(to right, #fff, #a29bfe, #00f2fe);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        p.subtitle {
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            margin-bottom: 24px;
+            line-height: 1.6;
+        }
+
+        .input-group {
+            margin-bottom: 16px;
+        }
+
+        input, textarea, select {
+            width: 100%;
+            background: rgba(0, 0, 0, 0.35);
+            border: 1.5px solid rgba(255, 255, 255, 0.15);
+            border-radius: 16px;
+            padding: 14px 16px;
+            color: #fff;
+            font-size: 1rem;
+            outline: none;
+            transition: 0.3s;
+        }
+
+        input:focus, textarea:focus, select:focus {
+            border-color: var(--accent);
+            box-shadow: 0 0 15px rgba(0, 242, 254, 0.25);
+        }
+
+        .btn {
+            width: 100%;
+            padding: 15px;
+            border: none;
+            border-radius: 16px;
+            font-size: 1.05rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.25s ease;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #8a2be2, #4a00e0);
+            color: white;
+            box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        .btn-primary:active {
+            transform: scale(0.96);
+        }
+
+        .btn-secondary {
+            background: rgba(255, 255, 255, 0.1);
+            color: #fff;
+            border: 1px solid rgba(255, 255, 255, 0.15);
+        }
+
+        .btn-secondary:active {
+            transform: scale(0.96);
+            background: rgba(255, 255, 255, 0.18);
+        }
+
+        .divider {
+            display: flex;
+            align-items: center;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            margin: 18px 0;
+        }
+
+        .divider::before, .divider::after {
+            content: '';
+            flex: 1;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .divider span {
+            padding: 0 12px;
+        }
+
+        /* Quiz Header */
+        .quiz-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            font-size: 0.9rem;
+            color: var(--text-muted);
+        }
+
+        .player-badge {
+            background: rgba(138, 43, 226, 0.25);
+            border: 1px solid rgba(138, 43, 226, 0.5);
+            padding: 4px 12px;
+            border-radius: 20px;
+            color: #fff;
+            font-weight: 700;
+        }
+
+        .progress-container {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.1);
+            border-radius: 10px;
+            margin-bottom: 22px;
+            overflow: hidden;
+        }
+
+        .progress-bar {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #8a2be2, #00f2fe);
+            border-radius: 10px;
+            transition: width 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .question-text {
+            font-size: 1.25rem;
+            font-weight: 800;
+            line-height: 1.5;
+            margin-bottom: 22px;
+            text-align: center;
+            color: #fff;
+        }
+
+        /* Interactive Options Cards */
+        .options-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+        }
+
+        .option-card {
+            background: rgba(255, 255, 255, 0.05);
+            border: 1.5px solid rgba(255, 255, 255, 0.12);
+            border-radius: 18px;
+            padding: 15px 18px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+            transition: all 0.25s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+            position: relative;
+            overflow: hidden;
+            user-select: none;
+        }
+
+        .option-card:hover {
+            background: rgba(255, 255, 255, 0.1);
+            border-color: rgba(255, 255, 255, 0.3);
+            transform: translateY(-2px);
+        }
+
+        .option-card:active {
+            transform: scale(0.97);
+        }
+
+        .option-content {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            font-size: 1.02rem;
+            font-weight: 600;
+        }
+
+        .option-letter {
+            width: 32px;
+            height: 32px;
+            border-radius: 10px;
+            background: rgba(255, 255, 255, 0.1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 0.9rem;
+            font-weight: 800;
+            color: var(--accent);
+            flex-shrink: 0;
+        }
+
+        .option-status {
+            font-size: 1.2rem;
+            opacity: 0;
+            transform: scale(0.5);
+            transition: 0.3s;
+        }
+
+        .option-card.correct {
+            background: rgba(0, 230, 118, 0.18);
+            border-color: var(--success);
+            box-shadow: 0 0 20px rgba(0, 230, 118, 0.25);
+            animation: pulseSuccess 0.4s ease;
+        }
+
+        .option-card.correct .option-letter {
+            background: var(--success);
+            color: #000;
+        }
+
+        .option-card.correct .option-status {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .option-card.wrong {
+            background: rgba(255, 23, 68, 0.18);
+            border-color: var(--danger);
+            animation: shake 0.4s ease;
+        }
+
+        .option-card.wrong .option-letter {
+            background: var(--danger);
+            color: #fff;
+        }
+
+        .option-card.wrong .option-status {
+            opacity: 1;
+            transform: scale(1);
+        }
+
+        .disabled-options {
+            pointer-events: none;
+        }
+
+        @keyframes pulseSuccess {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.03); }
+            100% { transform: scale(1); }
+        }
+
+        @keyframes shake {
+            0%, 100% { transform: translateX(0); }
+            25% { transform: translateX(-6px); }
+            50% { transform: translateX(6px); }
+            75% { transform: translateX(-4px); }
+        }
+
+        /* Result Screen */
+        .score-circle {
+            width: 130px;
+            height: 130px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #8a2be2, #00f2fe);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            margin: 0 auto 20px;
+            box-shadow: 0 10px 30px rgba(138, 43, 226, 0.5);
+            border: 4px solid rgba(255, 255, 255, 0.2);
+        }
+
+        .score-number {
+            font-size: 2.2rem;
+            font-weight: 900;
+            line-height: 1;
+        }
+
+        .score-label {
+            font-size: 0.85rem;
+            opacity: 0.9;
+            margin-top: 4px;
+        }
+
+        /* Creator Panel */
+        .added-q-item {
+            background: rgba(255, 255, 255, 0.07);
+            padding: 10px 14px;
+            border-radius: 12px;
+            margin-bottom: 8px;
+            font-size: 0.9rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .code-box {
+            background: rgba(0, 0, 0, 0.5);
+            border: 1px dashed var(--accent);
+            padding: 14px;
+            border-radius: 14px;
+            word-break: break-all;
+            font-family: monospace;
+            font-size: 0.85rem;
+            color: var(--accent);
+            margin: 14px 0;
+            max-height: 100px;
+            overflow-y: auto;
+            direction: ltr;
+            text-align: left;
+        }
+
+        .special-badge {
+            display: inline-block;
+            background: linear-gradient(90deg, #ff007f, #ff8c00);
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            font-weight: 700;
+            margin-bottom: 10px;
+        }
+    </style>
+</head>
+<body>
+
+<div class="container">
+    <!-- 1. شاشة البداية -->
+    <div id="screen-start" class="screen active">
+        <h1>🔥 مرحبا بكم في تحدي فيصل 🔥</h1>
+        <p class="subtitle">أهلاً وسهلاً بالوحوش! 🤩✨ يلا بينا نخش في الأسئلة ونشوف مين يعرفني صح ومين قاعد يمشي حاله 😎🔥</p>
+        
+        <div class="input-group">
+            <input type="text" id="player-name" placeholder="اكتب اسمك هنا (إجباري يا وحش) ✍️..." autocomplete="off">
+        </div>
+        <button class="btn btn-primary" onclick="startQuiz()">يلا نبدأ التحدي 🚀</button>
+
+        <div class="divider"><span>أو عندك كود تحدي؟</span></div>
+
+        <div class="input-group">
+            <input type="text" id="custom-code-input" placeholder="الصق كود الأسئلة هنا 🔑..." dir="ltr">
+        </div>
+        <button class="btn btn-secondary" onclick="loadCustomQuiz()">دخول بكود خويي 🎯</button>
+
+        <div style="margin-top: 16px; text-align: center;">
+            <button class="btn btn-secondary" style="font-size: 0.9rem; padding: 10px;" onclick="showScreen('screen-login')">🔐 منطقة خاصة (صنع أسئلة)</button>
+        </div>
+    </div>
+
+    <!-- 2. شاشة الأسئلة -->
+    <div id="screen-quiz" class="screen">
+        <div class="quiz-header">
+            <span class="player-badge" id="display-player-name">اللاعب: بطل</span>
+            <span id="question-counter">سؤال 1 من 13</span>
+        </div>
+        <div class="progress-container">
+            <div class="progress-bar" id="progress-bar"></div>
+        </div>
+        <div style="text-align: center;" id="special-tag-container"></div>
+        <div class="question-text" id="question-text">السؤال هنا...</div>
+        <div class="options-grid" id="options-container"></div>
+    </div>
+
+    <!-- 3. شاشة النتيجة -->
+    <div id="screen-result" class="screen">
+        <div class="score-circle">
+            <div class="score-number" id="final-score">13/13</div>
+            <div class="score-label">نتيجتك</div>
+        </div>
+        <h1 id="result-title">كفو عليك!</h1>
+        <p class="subtitle" id="result-desc">شكراً لوقتك وتقييمك يا أسطورة ✨</p>
+
+        <button class="btn btn-primary" onclick="showScreen('screen-message')">💌 أرسل رسالة أو سؤال سري لفيصل</button>
+        <button class="btn btn-secondary" onclick="showScreen('screen-login')">🛠️ اصنع أسئلتك الخاصة بكود</button>
+        <button class="btn btn-secondary" onclick="resetToHome()">🔄 إعادة التحدي</button>
+    </div>
+
+    <!-- 4. شاشة الرسالة السرية -->
+    <div id="screen-message" class="screen">
+        <h1>💌 رسالة سرية</h1>
+        <p class="subtitle">اكتب أي شيء في خاطرك وبيوصلني مباشرة بدون ما أحد يدري 👀</p>
+        <div class="input-group">
+            <textarea id="secret-msg-text" rows="4" placeholder="اكتب رسالتك هنا بكل صراحة..."></textarea>
+        </div>
+        <button class="btn btn-primary" id="send-msg-btn" onclick="sendDirectMessage()">إرسال الآن 🚀</button>
+        <button class="btn btn-secondary" onclick="showScreen('screen-result')">⬅️ رجوع</button>
+    </div>
+
+    <!-- 5. شاشة تسجيل الدخول للمنطقة الخاصة -->
+    <div id="screen-login" class="screen">
+        <h1>🔒 منطقة محمية</h1>
+        <p class="subtitle">أدخل كلمة السر عشان تقدر تصنع أسئلتك الخاصة وتطلع لها كود مشاركة</p>
+        <div class="input-group">
+            <input type="password" id="admin-pass" placeholder="كلمة السر (707)..." inputmode="numeric">
+        </div>
+        <button class="btn btn-primary" onclick="verifyAdmin()">دخول 🔓</button>
+        <button class="btn btn-secondary" onclick="showScreen('screen-start')">⬅️ رجوع</button>
+    </div>
+
+    <!-- 6. شاشة صانع الأسئلة (من 3 إلى 5 أسئلة) -->
+    <div id="screen-creator" class="screen">
+        <h1>🛠️ اصنع تحديك</h1>
+        <p class="subtitle">أضف من 3 إلى 5 أسئلة، وبعدها انسخ الكود وأرسله لخويك!</p>
+        
+        <div class="input-group">
+            <input type="text" id="creator-name" placeholder="اسمك (مثلاً: تحدي فهد) 😎">
+        </div>
+
+        <div id="creator-form">
+            <div class="input-group">
+                <input type="text" id="new-q-text" placeholder="اكتب السؤال هنا...">
+            </div>
+            <div class="input-group" style="display: grid; grid-template-columns: 1fr 1fr; gap: 8px;">
+                <input type="text" id="opt-0" placeholder="الخيار 1">
+                <input type="text" id="opt-1" placeholder="الخيار 2">
+                <input type="text" id="opt-2" placeholder="الخيار 3">
+                <input type="text" id="opt-3" placeholder="الخيار 4">
+            </div>
+            <div class="input-group">
+                <select id="correct-opt-index">
+                    <option value="0">الجواب الصحيح: الخيار 1</option>
+                    <option value="1">الجواب الصحيح: الخيار 2</option>
+                    <option value="2">الجواب الصحيح: الخيار 3</option>
+                    <option value="3">الجواب الصحيح: الخيار 4</option>
+                </select>
+            </div>
+            <button class="btn btn-secondary" onclick="addQuestionToCustom()">➕ إضافة السؤال (<span id="q-count-badge">0</span>/5)</button>
+        </div>
+
+        <div id="added-questions-list" style="margin: 12px 0;"></div>
+
+        <button class="btn btn-primary" id="generate-code-btn" style="display: none;" onclick="generateShareCode()">💾 حفظ واستخراج الكود 🔑</button>
+
+        <div id="share-code-area" style="display: none;">
+            <p style="font-size: 0.9rem; color: var(--success); text-align: center;">✅ تم إنشاء الكود بنجاح! انسخه وأرسله لخويك:</p>
+            <div class="code-box" id="generated-code-text"></div>
+            <button class="btn btn-primary" onclick="copyShareCode()">📋 نسخ الكود</button>
+        </div>
+
+        <button class="btn btn-secondary" onclick="resetToHome()">🏠 الرئيسية</button>
+    </div>
+</div>
+
+<script>
+    // إعدادات بوت التليجرام المربوطة مباشرة
+    const BOT_TOKEN = "9274702074:AAEZv-DqNDN1kF9AA22gmjQbF3z2IG8MVIg";
+    const CHAT_ID = "675647471";
+
+    // الأسئلة الأساسية (12 سؤال مضبوطة)
+    const baseQuestions = [
+        {
+            q: "1. إيش أكثر أكلة يعشقها فيصل وما يمل منها؟ 🤤🍽️",
+            options: ["بيتزا 🍕", "معصوب 🍌🍯", "مكرونة 🍝", "إندومي (ويحب عصير رمان بعد) 🍜🍷"],
+            correct: 1
+        },
+        {
+            q: "2. إيش أكثر رياضة يحبها فيصل ويتحمس معها؟ 🔥🏆",
+            options: ["كرة القدم ⚽", "كرة السلة 🏀", "التنس 🎾", "جميع ما سبق 😎"],
+            correct: 1
+        },
+        {
+            q: "3. متى يصحصح مخ فيصل وتجيه الأفكار الأسطورية؟ 🦉🌙",
+            options: ["الصبح بدري مع العصافير 🐦", "الظهر بعز القايلة ☀️", "آخر الليل والسهر 🌌", "وهو نايم يحلم 💤"],
+            correct: 2
+        },
+        {
+            q: "4. لو فيصل معصب ومتنرفز، إيش أفضل طريقة ترضيه فيها؟ 😤💢",
+            options: ["تجيب له أكل يحبه 🍔", "تخليه لحاله لين يروق 🧘‍♂️", "تضحكه بسالفة تافهة 😂", "تعطيه فلوس وتهرب 💸"],
+            correct: 2
+        },
+        {
+            q: "5. إيش أكثر شيء يرفع ضغط فيصل في ثانية؟ ⚡🤯",
+            options: ["النت الضعيف واللاق 📶", "اللي يتأخر عن الموعد ⏰", "الأسئلة الغبية وقت النوم 🛌", "اللي ياكل من صحنه بدون إذن 🍟"],
+            correct: 2
+        },
+        {
+            q: "6. كيف وضع فيصل مع الجوال والرسائل؟ 📱💬",
+            options: ["يرد في نفس الثانية صاروخ 🚀", "يشوف الرسالة ويرد بعد 3 أيام 🐢", "جواله دايم صامت وما يدري عن الدنيا 🔕", "يرد بس إذا فيها طلعة أو أكل 😎"],
+            correct: 0
+        },
+        {
+            q: "7. لو فيصل ربح مليون ريال فجأة، إيش أول شيء بيسويه؟ 🤑💰",
+            options: ["يسافر يلف العالم ✈️", "يشتري سيارة أحلامه 🏎️", "يعزم أخوياه على مفطح 🍖", "يخبيها ولا يعلم أحد 🤫"],
+            correct: 0
+        },
+        {
+            q: "8. إيش جو فيصل المفضل في الطلعات؟ 🚗✨",
+            options: ["فرفرة بالسيارة مع أغاني/شيلات 🎶", "جلسة كوفي وهدوء ☕", "تحدي ألعاب وسوني لين الفجر 🎮", "مطاعم وتجربة أكل جديد 🌮"],
+            correct: 0
+        },
+        {
+            q: "9. وش أكثر كلمة دايم يرددها فيصل في سوالفه؟ 😂🗣️",
+            options: ["يا رجال مشي حالك 🤷‍♂️", "اسمع اسمع السالفة 👀", "يا فهد تعال العب معنا 🎮", "نشوف بعدين (وما يصير شيء) 👻"],
+            correct: 2
+        },
+        {
+            q: "10. بصراحة.. وش أكثر صفة تميز شخصية فيصل؟ 😎🌟",
+            options: ["فزعة وراعي واجب 💪", "دمه خفيف وراعي طقطقة 😂", "غامض ورايق 🕶️", "كلها مجتمعة فيه ما شاء الله 🔥"],
+            correct: 3
+        },
+        {
+            q: "11. لو فيصل دخل معركة في لعبة، وش بيكون دوره؟ 🎯🛡️",
+            options: ["يدرعم لحاله ويموت أول واحد 🏃‍♂️", "سنايبر من بعيد ويقنص بصمت 🔭", "يقود الفريق ويخطط بذكاء 🧠", "يسرق اللوت ويهرب 🎒"],
+            correct: 2
+        },
+        {
+            q: "12. وش الشيء اللي مستحيل فيصل يستغني عنه في يومه؟ 🔋💯",
+            options: ["جواله والشاحن 🔌", "القهوة أو مشروبه المفضل 🥤", "السوالف والضحك مع ربعه 🤣", "النوم العميق 😴"],
+            correct: 0
+        }
+    ];
+
+    // أسئلة إضافية خاصة لرهف (من 13 إلى 16) مع سؤال 16 الأحلى واللطيف
+    const rahafBonusQuestions = [
+        {
+            q: "13. سؤال إضافي خاص: مين أكثر شخص فيصل يحبه ويعزه؟ 💖✨",
+            options: ["رهف 😂❤️", "رهف صالح سعيد 😂🌟", "رهف 😂🌸", "رهف 😂👑"],
+            correct: "ALL",
+            isBonus: true
+        },
+        {
+            q: "14. تخيلي فيصل صار مدير شركة كبيرة، وش أول قرار بيتخذه؟ 🏢😂",
+            options: ["يخلي الدوام يبدأ الساعة 2 الظهر 😂🕑", "يوزع إجازات مجانية كل أسبوع 😂🏖️", "يعين رهف نائبة المدير براتب خيالي 😂💸", "يلغي الاجتماعات ويخليها سوالف 😂☕"],
+            correct: 2,
+            isBonus: true
+        },
+        {
+            q: "15. لو فيصل ورهف تهاوشوا على مين يعزم الثاني، وش النهاية؟ 🍔🤣",
+            options: ["فيصل يدفع غصب وهو يضحك 😂💳", "رهف تفوز وتدفع هي 😂💅", "يتقاسمون الفاتورة بالهللة 😂🪙", "يهربون من المطعم سوا 😂🏃‍♂️"],
+            correct: 0,
+            isBonus: true
+        },
+        {
+            q: "16. لو فيصل بيهدي رهف أحلى شيء يوسّع الصدر ويضحّك، وش بيختار؟ 🎁😄",
+            options: ["بوكس حلويات وكيك يعدل المزاج 😂🍰", "طلعة عشاء وضحك وطقطقة 😂🍽️", "هدية مفاجأة مكتوب عليها أروق ضحكة 😂🎉", "كلها مع بعض عشان الرضا مضمون 😂💖"],
+            correct: "ALL",
+            isBonus: true
+        }
+    ];
+
+    // السؤال الختامي الموحد للجميع (حتى عند رهف بعد سؤال 16)
+    const finalFightQuestion = {
+        q: "مين أكثر شخص يتضارب؟ 🥊😂",
+        options: [
+            "خالي علي 😂",
+            "خالي علي 😂",
+            "خالي علي 😂",
+            "خالي علي 😂"
+        ],
+        correct: "ALL",
+        isFinal: true
+    };
+
+    let activeQuestions = [];
+    let currentQIndex = 0;
+    let score = 0;
+    let playerName = "";
+    let quizTitle = "تحدي فيصل";
+    let userAnswersLog = [];
+    let customCreatorQuestions = [];
+
+    function showScreen(screenId) {
+        document.querySelectorAll('.screen').forEach(s => s.classList.remove('active'));
+        document.getElementById(screenId).classList.add('active');
+    }
+
+    function startQuiz() {
+        const nameInput = document.getElementById('player-name').value.trim();
+        if (!nameInput) {
+            alert("لازم تكتب اسمك يا بطل عشان نبدأ! ✍️");
+            return;
+        }
+        playerName = nameInput;
+        quizTitle = "تحدي فيصل";
+        
+        // نسخ الأسئلة الأساسية (12 سؤال)
+        activeQuestions = JSON.parse(JSON.stringify(baseQuestions));
+
+        // إذا كان الاسم رهف نضيف أسئلتها (13 إلى 16)
+        const normalized = playerName.replace(/\s+/g, '');
+        if (normalized.includes("رهف")) {
+            activeQuestions = activeQuestions.concat(JSON.parse(JSON.stringify(rahafBonusQuestions)));
+        }
+
+        // إضافة السؤال الختامي للجميع (يصير 17 عند رهف و13 عند الباقين)
+        const lastQuestion = JSON.parse(JSON.stringify(finalFightQuestion));
+        lastQuestion.q = `${activeQuestions.length + 1}. ${lastQuestion.q}`;
+        activeQuestions.push(lastQuestion);
+
+        beginPlay();
+    }
+
+    function loadCustomQuiz() {
+        const codeStr = document.getElementById('custom-code-input').value.trim();
+        const nameInput = document.getElementById('player-name').value.trim();
+        
+        if (!nameInput) {
+            alert("اكتب اسمك فوق أول بعدين حط الكود! ✍️");
+            return;
+        }
+        if (!codeStr) {
+            alert("الصق كود الأسئلة أول! 🔑");
+            return;
+        }
+
+        try {
+            const decoded = JSON.parse(decodeURIComponent(escape(atob(codeStr))));
+            if (!decoded.questions || decoded.questions.length < 3) {
+                throw new Error("Invalid");
+            }
+            playerName = nameInput;
+            quizTitle = decoded.title || "تحدي خاص";
+            activeQuestions = decoded.questions;
+            beginPlay();
+        } catch (e) {
+            alert("❌ الكود غير صحيح أو ناقص! تأكد إنك نسخته كامل.");
+        }
+    }
+
+    function beginPlay() {
+        currentQIndex = 0;
+        score = 0;
+        userAnswersLog = [];
+        document.getElementById('display-player-name').innerText = `اللاعب: ${playerName} 😎`;
+        showScreen('screen-quiz');
+        renderQuestion();
+    }
+
+    function renderQuestion() {
+        const qObj = activeQuestions[currentQIndex];
+        const total = activeQuestions.length;
+        
+        document.getElementById('question-counter').innerText = `سؤال ${currentQIndex + 1} من ${total}`;
+        document.getElementById('progress-bar').style.width = `${((currentQIndex) / total) * 100}%`;
+        
+        const tagContainer = document.getElementById('special-tag-container');
+        if (qObj.isBonus) {
+            tagContainer.innerHTML = `<span class="special-badge">🎁 فقرة إضافية خاصة لرهف 😂✨</span>`;
+        } else if (qObj.isFinal) {
+            tagContainer.innerHTML = `<span class="special-badge">🥊 السؤال الختامي للجميع 😂🔥</span>`;
+        } else {
+            tagContainer.innerHTML = "";
+        }
+
+        document.getElementById('question-text').innerText = qObj.q;
+
+        const container = document.getElementById('options-container');
+        container.innerHTML = "";
+        container.classList.remove('disabled-options');
+
+        const letters = ["أ", "ب", "ج", "د"];
+
+        qObj.options.forEach((optText, idx) => {
+            const card = document.createElement('div');
+            card.className = 'option-card';
+            card.innerHTML = `
+                <div class="option-content">
+                    <span class="option-letter">${letters[idx]}</span>
+                    <span>${optText}</span>
+                </div>
+                <span class="option-status" id="status-${idx}"></span>
+            `;
+            card.onclick = () => handleAnswer(idx, card);
+            container.appendChild(card);
+        });
+    }
+
+    function handleAnswer(selectedIndex, cardElement) {
+        const container = document.getElementById('options-container');
+        container.classList.add('disabled-options');
+
+        const qObj = activeQuestions[currentQIndex];
+        const isCorrect = (qObj.correct === "ALL" || selectedIndex === qObj.correct);
+
+        if (isCorrect) {
+            score++;
+            cardElement.classList.add('correct');
+            document.getElementById(`status-${selectedIndex}`).innerText = "✅";
+            userAnswersLog.push(`✅ ${qObj.q}\n   ↳ الجواب: ${qObj.options[selectedIndex]}`);
+        } else {
+            cardElement.classList.add('wrong');
+            document.getElementById(`status-${selectedIndex}`).innerText = "❌";
+            userAnswersLog.push(`❌ ${qObj.q}\n   ↳ اختار: ${qObj.options[selectedIndex]}`);
+            const allCards = container.querySelectorAll('.option-card');
+            if (typeof qObj.correct === 'number' && allCards[qObj.correct]) {
+                allCards[qObj.correct].classList.add('correct');
+                document.getElementById(`status-${qObj.correct}`).innerText = "✅";
+            }
+        }
+
+        setTimeout(() => {
+            currentQIndex++;
+            if (currentQIndex < activeQuestions.length) {
+                renderQuestion();
+            } else {
+                finishQuiz();
+            }
+        }, 850);
+    }
+
+    function finishQuiz() {
+        document.getElementById('progress-bar').style.width = `100%`;
+        const total = activeQuestions.length;
+        const ratio = score / total;
+        document.getElementById('final-score').innerText = `${score}/${total}`;
+
+        const titleEl = document.getElementById('result-title');
+        const descEl = document.getElementById('result-desc');
+
+        if (ratio < 0.45) {
+            titleEl.innerText = `تسلك لي يا ${playerName}؟! 😂👀`;
+            descEl.innerText = `واضح إنك تسلك لي من أول سؤال! لا والله يبي لنا جلسة طويلة وقهوة عشان تفهمني صح ☕😅`;
+        } else if (ratio < 0.75) {
+            titleEl.innerText = `جيد؟! والله غريبة عليك يا ${playerName} 😂🤨`;
+            descEl.innerText = `تقول لي جيد؟! لا لا جيد والله غريبة عليك، شد حيلك شوي ولا تستهين فيني 😎🔥`;
+        } else if (ratio < 1) {
+            titleEl.innerText = `حلو حلو يا ${playerName}، ماشي صح! 👏😄`;
+            descEl.innerText = `حلو حلو قربت تجيبها بالملي، باقي لك تكّة بسيطة وتصير خبير فيصل رسمياً ✨😎`;
+        } else {
+            titleEl.innerText = `أسطورة وختمتها يا ${playerName}! 🏆🔥😂`;
+            descEl.innerText = `يا سلام عليك! جبتها كاملة بدون ولا غلطة، خلاص أعلنك رسمياً فاهم فيصل 100% 💯👑`;
+        }
+
+        showScreen('screen-result');
+        sendQuizResultsToTelegram(total);
+    }
+
+    function sendQuizResultsToTelegram(total) {
+        if (!BOT_TOKEN || !CHAT_ID) return;
+
+        const now = new Date().toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" });
+        const text =
+`🎯 *تقرير تحدي جديد في (${quizTitle})* 🎯
+━━━━━━━━━━━━━━━━━━━━
+👤 *الاسم:* ${playerName}
+📊 *النتيجة:* *${score} من ${total}*
+🕒 *الوقت:* ${now}
+━━━━━━━━━━━━━━━━━━━━
+📝 *تفاصيل الإجابات:*
+${userAnswersLog.join('\n\n') || 'لم يتم تسجيل إجابات'}`;
+
+        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: text,
+                parse_mode: "Markdown"
+            })
+        }).catch(() => {});
+    }
+
+    function sendDirectMessage() {
+        const msg = document.getElementById('secret-msg-text').value.trim();
+        if (!msg) {
+            alert("اكتب رسالتك أول يا وحش ✍️");
+            return;
+        }
+
+        const btn = document.getElementById('send-msg-btn');
+        btn.disabled = true;
+        btn.innerText = "جاري الإرسال... ⏳";
+
+        const now = new Date().toLocaleString("ar-SA", { timeZone: "Asia/Riyadh" });
+        const text =
+`💌 *رسالة سرية جديدة من تحدي فيصل* 💌
+━━━━━━━━━━━━━━━━━━━━
+👤 *المرسل:* ${playerName || "مجهول"}
+🕒 *الوقت:* ${now}
+━━━━━━━━━━━━━━━━━━━━
+💬 *نص الرسالة:*
+${msg}`;
+
+        fetch(`https://api.telegram.org/bot${BOT_TOKEN}/sendMessage`, {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({
+                chat_id: CHAT_ID,
+                text: text,
+                parse_mode: "Markdown"
+            })
+        })
+        .then(res => res.json())
+        .then(data => {
+            if (data.ok) {
+                alert("✅ تم الإرسال بنجاح! وصلت رسالتك على التليجرام.");
+                document.getElementById('secret-msg-text').value = "";
+            } else {
+                alert("❌ ما قدر يرسل، تأكد من إعدادات البوت.");
+            }
+            btn.disabled = false;
+            btn.innerText = "إرسال الآن 🚀";
+        })
+        .catch(() => {
+            alert("❌ صار خطأ في الاتصال، جرب مرة ثانية.");
+            btn.disabled = false;
+            btn.innerText = "إرسال الآن 🚀";
+        });
+    }
+
+    // التحقق من كلمة السر (707)
+    function verifyAdmin() {
+        const pass = document.getElementById('admin-pass').value.trim();
+        if (pass === "707") {
+            document.getElementById('admin-pass').value = "";
+            customCreatorQuestions = [];
+            updateCreatorUI();
+            showScreen('screen-creator');
+        } else {
+            alert("❌ كلمة السر غلط! ما تقدر تدخل هنا.");
+        }
+    }
+
+    function addQuestionToCustom() {
+        if (customCreatorQuestions.length >= 5) {
+            alert("الحد الأقصى هو 5 أسئلة فقط! احفظ الكود الحين.");
+            return;
+        }
+
+        const qText = document.getElementById('new-q-text').value.trim();
+        const o0 = document.getElementById('opt-0').value.trim();
+        const o1 = document.getElementById('opt-1').value.trim();
+        const o2 = document.getElementById('opt-2').value.trim();
+        const o3 = document.getElementById('opt-3').value.trim();
+        const correctIdx = parseInt(document.getElementById('correct-opt-index').value);
+
+        if (!qText || !o0 || !o1 || !o2 || !o3) {
+            alert("عبّي السؤال والخيارات الأربعة كاملة! ✍️");
+            return;
+        }
+
+        customCreatorQuestions.push({
+            q: `${customCreatorQuestions.length + 1}. ${qText}`,
+            options: [o0, o1, o2, o3],
+            correct: correctIdx
+        });
+
+        document.getElementById('new-q-text').value = "";
+        document.getElementById('opt-0').value = "";
+        document.getElementById('opt-1').value = "";
+        document.getElementById('opt-2').value = "";
+        document.getElementById('opt-3').value = "";
+
+        updateCreatorUI();
+    }
+
+    function updateCreatorUI() {
+        const count = customCreatorQuestions.length;
+        document.getElementById('q-count-badge').innerText = count;
+
+        const listEl = document.getElementById('added-questions-list');
+        listEl.innerHTML = customCreatorQuestions.map((item) => `
+            <div class="added-q-item">
+                <span>${item.q}</span>
+                <span style="color: var(--success); font-size: 0.8rem;">✔</span>
+            </div>
+        `).join('');
+
+        const genBtn = document.getElementById('generate-code-btn');
+        if (count >= 3 && count <= 5) {
+            genBtn.style.display = "flex";
+        } else {
+            genBtn.style.display = "none";
+        }
+
+        if (count === 5) {
+            document.getElementById('creator-form').style.display = "none";
+        } else {
+            document.getElementById('creator-form').style.display = "block";
+        }
+    }
+
+    function generateShareCode() {
+        if (customCreatorQuestions.length < 3) {
+            alert("لازم تضيف على الأقل 3 أسئلة!");
+            return;
+        }
+        const creatorName = document.getElementById('creator-name').value.trim() || "تحدي خاص";
+        const payload = {
+            title: creatorName,
+            questions: customCreatorQuestions
+        };
+
+        const encoded = btoa(unescape(encodeURIComponent(JSON.stringify(payload))));
+        document.getElementById('generated-code-text').innerText = encoded;
+        document.getElementById('share-code-area').style.display = "block";
+    }
+
+    function copyShareCode() {
+        const codeText = document.getElementById('generated-code-text').innerText;
+        navigator.clipboard.writeText(codeText).then(() => {
+            alert("✅ تم نسخ الكود! أرسله لخويك عشان يدخل به من الشاشة الرئيسية.");
+        }).catch(() => {
+            alert("حدد الكود وانسخه يدوياً.");
+        });
+    }
+
+    function resetToHome() {
+        document.getElementById('share-code-area').style.display = "none";
+        showScreen('screen-start');
+    }
+</script>
+
+</body>
+</html>
